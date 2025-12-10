@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef1f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            width: 330px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #0066ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #004fcc;
+        }
+
+        #result p {
+            margin: 6px 0;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Weather App</h2>
+    <input type="text" id="city" placeholder="Enter city name">
+    <button onclick="getWeather()">Get Weather</button>
+
+    <div id="result" style="margin-top: 20px;"></div>
+</div>
+
+<script>
+    async function getWeather() {
+        const city = document.getElementById("city").value.trim();
+        const resultDiv = document.getElementById("result");
+
+        if (city === "") {
+            resultDiv.innerHTML = "⚠️ Please enter a city name";
+            return;
+        }
+
+        
+        const apiKey = "587c96e3b8f0689e6c17f966d46330b8";
+
+        
+        const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+
+        try {
+            const response = await fetch(url);
+            const data = await response.json();
+
+            console.log(data); 
+
+            if (data.cod == "404") {
+                resultDiv.innerHTML = "❌ City not found";
+                return;
+            }
+
+            resultDiv.innerHTML = `
+                <p><strong>🌡 Temperature:</strong> ${data.main.temp} °C</p>
+                <p><strong>💧 Humidity:</strong> ${data.main.humidity}%</p>
+                <p><strong>🌥 Condition:</strong> ${data.weather[0].main}</p>
+            `;
+        } catch (error) {
+            resultDiv.innerHTML = "⚠️ Fetch error — check your internet or try again";
+            console.error(error);
+        }
+    }
+</script>
+
+</body>
+</html>
